@@ -95,20 +95,20 @@ class Calculator(QWidget):
 
     def input_operation(self, operation):
         if not self.waiting_for_second:
-            self.first_number = float(self.display.text())
+            self.first_number = int(self.display.text())
             self.current_operation = operation
             self.waiting_for_second = True
             self.example_display.setText(f"{self.first_number} {operation}")
         else:
             self.calculate()
-            self.first_number = float(self.display.text())
+            self.first_number = int(self.display.text())
             self.current_operation = operation
             self.example_display.setText(f"{self.first_number} {operation}")
 
     def calculate(self):
         if self.current_operation and (self.waiting_for_second or self.sender() == self.equals_button):
             try:
-                second_number = float(self.display.text())
+                second_number = int(self.display.text())
 
                 self.example_display.setText(f"{self.first_number} {self.current_operation} {second_number} =")
 
